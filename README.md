@@ -30,7 +30,7 @@ Desarrollada en **Python + Flask**, y completamente contenedorizada con **Docker
 
 1️⃣ Clonar el repositorio o descargar los archivos:
 ```bash
-git clone https://github.com/tuusuario/svm-bow-api.git
+git clone https://github.com/AntonioVidalReyes/svm-bow-api.git
 cd svm-bow-api
 ```
 
@@ -101,7 +101,7 @@ curl -X POST http://localhost:5000/predict \
 3. Instalar contenedor desde Docker Hub
    ```bash
    docker pull svm-bow-api
-   docker run -d -p 80:5000 --name svm-bow-api svm-bow-api
+   docker run -d -p 80:5000 --name svm-bow-api antlankis/svm-bow-api
    ```
    Otro metodo
 4. Subir archivos con `scp` o clonar el repositorio desde Github:
@@ -112,7 +112,7 @@ curl -X POST http://localhost:5000/predict \
    ```bash
    cd svm-bow-api
    docker build -t svm-bow-api .
-   docker run -d -p 80:5000 svm-bow-api
+   docker run -d -p 80:5000 --name svm-bow-api svm-bow-api
    ```
 6. Probar la api desde api tester con metodo post usando la IP publica de la instancia de EC2
    ```
@@ -139,8 +139,8 @@ svm-bow-api/
 | Texto                          | Predicción Num | Sentimiento |
 |--------------------------------|----------------|--------------|
 | "I love this app"              | 0              | Positive     |
-| "This update ruined everything"| 1              | Negative     |
-| "It's ok, but could be better" | 2              | Neutral      |
+| "This update is very bad"      | 1              | Negative     |
+| "the app is saw saw"           | 2              | Neutral      |
 
 ---
 
